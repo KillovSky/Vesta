@@ -55,6 +55,7 @@ Ações, parâmetros e configuração: [docs/PARAMETROS.md](docs/PARAMETROS.md).
 ```
 src/main.rs        fila e threads de trabalho
 src/config.rs      configuração
+src/update.rs      verificação de versão
 src/iris/          cliente REST, eventos Socket.IO e mensagem
 src/commands/      tabela de comandos
 settings/   configuração e catálogo de ações

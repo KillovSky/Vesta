@@ -182,5 +182,6 @@ Permissão **admin** exige `permissions.admin: true`; **exec** exige `permission
 | `commands.fromMe` | `false` | Atende comandos enviados pelo próprio número da Iris. Leia `PROTOCOLO.md` antes de ligar. |
 | `permissions.admin` | `false` | Libera ações que alteram grupos, contas ou configuração. |
 | `permissions.exec` | `false` | Libera `/exec` (shell no servidor da Iris). |
+| `updates.intervalSeconds` | `3600` | Intervalo da checagem de versão; `0` desliga. |
 
 Variáveis de ambiente `IRIS_URL`, `IRIS_USERNAME` e `IRIS_PASSWORD` têm prioridade sobre o arquivo.

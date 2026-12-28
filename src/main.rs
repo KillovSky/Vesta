@@ -3,11 +3,13 @@
 mod commands;
 mod config;
 mod iris;
+mod update;
 
 use std::process::ExitCode;
 use std::sync::mpsc::{self, TrySendError};
 use std::sync::Mutex;
 use std::thread;
+use std::time::Duration;
 
 use config::Config;
 use iris::{Client, Message};
@@ -26,6 +28,11 @@ fn main() -> ExitCode {
 
 fn run() -> iris::Result<()> {
     let client = Client::new(Config::load("settings/config.json")?, "settings/endpoints.json")?;
+    let interval = client.config.updates.interval_seconds;
+    if interval > 0 {
+        // Fora do escopo abaixo: um login recusado precisa encerrar o processo sem esperar o intervalo.
+        thread::spawn(move || update::watch(Duration::from_secs(interval)));
+    }
     let (sender, receiver) = mpsc::sync_channel::<Message>(256);
     let receiver = Mutex::new(receiver);
 

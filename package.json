@@ -1,0 +1,43 @@
+{
+  "name": "vesta",
+  "version": "1.1.0",
+  "build_date": "28-12-2026",
+  "private": true,
+  "description": "Plugin em Rust para a Iris 2.0: recebe mensagens por Socket.IO e usa os recursos da Iris pela API REST.",
+  "main": "src/main.rs",
+  "scripts": {
+    "start": "cargo run --release",
+    "setup": "cargo build --release"
+  },
+  "author": "KillovSky",
+  "documentation": "https://github.com/KillovSky/Vesta/tree/main/docs",
+  "homepage": "https://github.com/KillovSky/Vesta",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KillovSky/Vesta.git"
+  },
+  "bugs": {
+    "url": "https://github.com/KillovSky/Vesta/issues"
+  },
+  "social": {
+    "github": "https://github.com/KillovSky",
+    "npm": "https://npmjs.com/~killovsky",
+    "other": "https://linktr.ee/killovsky"
+  },
+  "license": "MIT",
+  "dependencies": {},
+  "funding": [
+    {
+      "type": "kofi",
+      "url": "http://ko-fi.com/killovsky"
+    },
+    {
+      "type": "others",
+      "url": "https://linktr.ee/killovsky"
+    }
+  ],
+  "devDependencies": {},
+  "directories": {
+    "doc": "docs"
+  }
+}

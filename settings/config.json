@@ -17,5 +17,8 @@
     "permissions": {
         "admin": false,
         "exec": false
+    },
+    "updates": {
+        "intervalSeconds": 3600
     }
 }

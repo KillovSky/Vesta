@@ -72,7 +72,7 @@ mod tests {
 
     #[test]
     fn splits_command_and_recognizes_owner() {
-        let commands = Commands { prefixes: vec!["!".into()], owners: vec!["55".into()], unknown_reply: false };
+        let commands = Commands { prefixes: vec!["!".into()], owners: vec!["55".into()], unknown_reply: false, from_me: false };
         let payload = json!({"id": "1", "chatId": "c", "senderId": "55:3@s.whatsapp.net", "key": {}, "body": "!Api send  {\"a\": 1}"});
         let message = Message::parse(payload, &commands).unwrap();
         assert_eq!(message.command, "api");

@@ -8,6 +8,20 @@ pub struct Config {
     pub iris: Server,
     pub commands: Commands,
     permissions: HashMap<String, bool>,
+    #[serde(default)]
+    pub updates: Updates,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Updates {
+    pub interval_seconds: u64,
+}
+
+impl Default for Updates {
+    fn default() -> Self {
+        Self { interval_seconds: 3600 }
+    }
 }
 
 #[derive(Deserialize)]
